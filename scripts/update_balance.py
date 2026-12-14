@@ -32,11 +32,11 @@ try:
 except Exception:
     raise SystemExit("Bank response unavailable or invalid, or balance decreased; no changes made")
 print(f"Verified balance: {balance} CZK")
-if balance == old or not args.apply:
+if not args.apply:
     print("No changes written")
     raise SystemExit(0)
 today = datetime.now(ZoneInfo("Europe/Prague"))
-date = f"{today.day}. {today.month}. {today.year}"
+date = f"{today.day}. {today.month}. {today.year}, {today.hour}:{today.minute:02d}"
 html = re.sub(amount_pattern, lambda m: m[1] + format(balance, "f") + ";", html)
 html = re.sub(date_pattern, lambda m: m[1] + '"' + date + '";', html)
 path.write_text(html, encoding="utf-8")
