@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - name: Validate files
         run: |
           for file in index.html nahled-srdce.jpg qr-platba.png reportaz-ct.jpg; do
