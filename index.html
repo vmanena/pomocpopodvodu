@@ -75,7 +75,8 @@
     }
     .payment-box > div { flex: 1 1 14rem; min-width: 0; }
     .payment-box img { display: block; width: min(100%, 10rem); height: auto; margin-inline: auto; }
-    .account-number { font-variant-numeric: tabular-nums; }
+    .account-number { font-variant-numeric: tabular-nums; text-decoration: none; }
+    .account-number a { color: inherit; text-decoration: none; }
     .account-copy { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 2rem; height: 2rem; margin-left: .2rem; padding: .35rem; border: 0; border-radius: .25rem; background: transparent; color: #ae2337; cursor: pointer; }
     .account-copy[hidden] { display: none; }
     .account-copy:hover { background: #fff0f1; }
@@ -294,7 +295,7 @@
       </div>
       <div class="payment-box">
         <div>
-          <p>Číslo transparentního účtu<br><strong class="account-number">286290137/0600</strong> <button type="button" class="account-copy" id="account-copy" aria-label="Zkopírovat číslo účtu" title="Zkopírovat číslo účtu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><span class="account-copy-status" id="account-copy-status" role="status"></span></p>
+          <p>Číslo transparentního účtu<br><strong class="account-number">286290137&#8203;/0600</strong> <button type="button" class="account-copy" id="account-copy" aria-label="Zkopírovat číslo účtu" title="Zkopírovat číslo účtu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><span class="account-copy-status" id="account-copy-status" role="status"></span></p>
           <p>QR kód načtěte v bankovní aplikaci a zadejte částku. Číslo a stav účtu si můžete ověřit v přehledu MONETA Bank.</p>
         </div>
         <img src="qr-platba.png" width="328" height="328" alt="QR platba na účet 286290137/0600 bez předvyplněné částky">
@@ -415,7 +416,7 @@
       button.hidden = false;
       button.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(document.querySelector('.account-number').textContent.trim());
+          await navigator.clipboard.writeText(document.querySelector('.account-number').textContent.replace(/\u200B/g, '').trim());
           status.textContent = 'Číslo účtu zkopírováno.';
         } catch {
           status.textContent = 'Kopírování se nezdařilo. Číslo účtu můžete označit ručně.';
