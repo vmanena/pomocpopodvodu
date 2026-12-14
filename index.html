@@ -46,6 +46,11 @@
       font-size: clamp(1.65rem, 5vw, 2.35rem);
       line-height: 1.25;
     }
+    .fundraising-progress { margin: 0 0 1.25rem; }
+    .fundraising-progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .15rem 1rem; }
+    .fundraising-progress-meta { font-size: .82rem; color: #65565b; }
+    .fundraising-progress-track { height: 5px; background: #eadfe1; border-radius: 999px; overflow: hidden; margin: .35rem 0; }
+    .fundraising-progress-fill { height: 100%; background: #be263b; border-radius: inherit; }
     .button {
       display: inline-block;
       max-width: 100%;
@@ -268,6 +273,17 @@
     <section class="contribute" aria-label="Příspěvek na splátky">
       <p>Cílem je vybrat alespoň <strong class="target">300&nbsp;000&nbsp;Kč</strong></p>
       <p class="target-explanation">Finanční následky podvodu jsou bohužel mnohem vyšší. Vybraných 300&nbsp;000&nbsp;Kč nepokryje všechny Veroničiny závazky, ale může jí výrazně ulevit při splácení půjček.</p>
+      <div class="fundraising-progress" id="fundraising-progress" hidden>
+        <div class="fundraising-progress-row">
+          <strong id="fundraising-amount"></strong>
+          <span class="fundraising-progress-meta" id="fundraising-percent"></span>
+        </div>
+        <div class="fundraising-progress-track" aria-hidden="true"><div class="fundraising-progress-fill" id="fundraising-fill"></div></div>
+        <div class="fundraising-progress-row fundraising-progress-meta">
+          <span id="fundraising-target"></span>
+          <span id="fundraising-updated"></span>
+        </div>
+      </div>
       <div class="payment-box">
         <div>
           <p>Číslo transparentního účtu<br><strong class="account-number">286290137/0600</strong></p>
@@ -354,6 +370,24 @@
       </ul>
     </section>
   </main>
+  <script>
+    (() => {
+      // Údaje o sbírce – aktualizujte ručně částku a datum.
+      const collected = 23300;
+      const updated = "10. 12. 2026";
+      const target = 300000;
+
+      const currency = value => value.toLocaleString('cs-CZ') + '\u00a0Kč';
+      const percent = collected / target * 100;
+      document.querySelector('.target').textContent = currency(target);
+      document.getElementById('fundraising-amount').textContent = 'Vybráno ' + currency(collected);
+      document.getElementById('fundraising-percent').textContent = percent.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + '\u00a0%';
+      document.getElementById('fundraising-fill').style.width = Math.max(0, Math.min(100, percent)) + '%';
+      document.getElementById('fundraising-target').textContent = 'Cíl: ' + currency(target);
+      document.getElementById('fundraising-updated').textContent = 'Stav k ' + updated;
+      document.getElementById('fundraising-progress').hidden = false;
+    })();
+  </script>
   <script>
     if (location.protocol === 'https:' || location.protocol === 'http:') {
       const url = encodeURIComponent(location.origin + location.pathname + location.search);
