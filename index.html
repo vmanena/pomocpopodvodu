@@ -76,6 +76,13 @@
     .payment-box > div { flex: 1 1 14rem; min-width: 0; }
     .payment-box img { display: block; width: min(100%, 10rem); height: auto; margin-inline: auto; }
     .account-number { font-variant-numeric: tabular-nums; }
+    .account-copy { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 2rem; height: 2rem; margin-left: .2rem; padding: .35rem; border: 0; border-radius: .25rem; background: transparent; color: #ae2337; cursor: pointer; }
+    .account-copy[hidden] { display: none; }
+    .account-copy:hover { background: #fff0f1; }
+    .account-copy:focus-visible { outline: 3px solid #c4273d; outline-offset: 2px; }
+    .account-copy svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .account-copy-status { display: block; font-size: .82rem; color: #65565b; }
+    .account-copy-status:empty { display: none; }
     .account-note { font-size: 1rem; }
     .contribute p:last-child { margin-bottom: 0; }
     .share-links {
@@ -287,7 +294,7 @@
       </div>
       <div class="payment-box">
         <div>
-          <p>Číslo transparentního účtu<br><strong class="account-number">286290137/0600</strong></p>
+          <p>Číslo transparentního účtu<br><strong class="account-number">286290137/0600</strong> <button type="button" class="account-copy" id="account-copy" aria-label="Zkopírovat číslo účtu" title="Zkopírovat číslo účtu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><span class="account-copy-status" id="account-copy-status" role="status"></span></p>
           <p>QR kód načtěte v bankovní aplikaci a zadejte částku. Číslo a stav účtu si můžete ověřit v přehledu MONETA Bank.</p>
         </div>
         <img src="qr-platba.png" width="328" height="328" alt="QR platba na účet 286290137/0600 bez předvyplněné částky">
@@ -399,6 +406,22 @@
       document.getElementById('share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
       document.getElementById('share-links').hidden = false;
     }
+  </script>
+  <script>
+    (() => {
+      const button = document.getElementById('account-copy');
+      const status = document.getElementById('account-copy-status');
+      if (!navigator.clipboard || !window.isSecureContext) return;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.querySelector('.account-number').textContent.trim());
+          status.textContent = 'Číslo účtu zkopírováno.';
+        } catch {
+          status.textContent = 'Kopírování se nezdařilo. Číslo účtu můžete označit ručně.';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
