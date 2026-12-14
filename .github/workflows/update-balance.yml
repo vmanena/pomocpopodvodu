@@ -1,13 +1,43 @@
 name: Update fundraising balance
 on:
+  schedule:
+    - cron: '0 7 * * *'
+      timezone: Europe/Prague
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: fundraising-balance
+  cancel-in-progress: false
 jobs:
-  check:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Check public bank balance without changing files
-        run: python3 scripts/update_balance.py
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Fetch and validate balance
+        run: python3 scripts/update_balance.py --apply
+      - name: Commit changed balance
+        id: commit
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Update fundraising balance"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
