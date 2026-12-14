@@ -10,6 +10,7 @@ on:
       - reportaz-ct.jpg
       - .github/workflows/deploy.yml
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -23,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Validate files
         run: |
           for file in index.html nahled-srdce.jpg qr-platba.png reportaz-ct.jpg; do
