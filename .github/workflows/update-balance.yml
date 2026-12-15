@@ -1,7 +1,9 @@
 name: Update fundraising balance
 on:
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '43 6 * * *'
+      timezone: Europe/Prague
+    - cron: '23 7 * * *'
       timezone: Europe/Prague
   workflow_dispatch:
 permissions:
@@ -17,11 +19,40 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      retry_deploy: ${{ steps.check.outputs.retry_deploy }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
+      - name: Check whether today's update already succeeded
+        id: check
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from datetime import datetime
+          from pathlib import Path
+          from urllib.request import urlopen
+          from zoneinfo import ZoneInfo
+          today = datetime.now(ZoneInfo("Europe/Prague"))
+          prefix = f"{today.day}. {today.month}. {today.year}, "
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r'const updated = "([^"]+)";', html)
+          current = bool(match and match[1].startswith(prefix))
+          deployed = False
+          if current:
+              try:
+                  with urlopen("https://pomocpopodvodu.cz/?balance-check=" + str(int(today.timestamp())), timeout=20) as response:
+                      live = response.read(2_000_000).decode("utf-8")
+                  deployed = match[0] in live
+              except Exception:
+                  pass
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"skip={'true' if current else 'false'}", file=out)
+              print(f"retry_deploy={'true' if current and not deployed else 'false'}", file=out)
+          PY
       - name: Fetch and validate balance
+        if: steps.check.outputs.skip != 'true'
         run: python3 scripts/update_balance.py --apply
       - name: Commit changed balance
         id: commit
@@ -38,6 +69,6 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
   deploy:
     needs: update
-    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.update.outputs.changed == 'true' || needs.update.outputs.retry_deploy == 'true' || github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
