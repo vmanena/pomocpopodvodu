@@ -1,10 +1,13 @@
 name: Update fundraising balance
 on:
   schedule:
-    - cron: '43 6 * * *'
-      timezone: Europe/Prague
-    - cron: '23 7 * * *'
-      timezone: Europe/Prague
+    # UTC: 05:43/06:43, 06:43/07:43, 07:23/08:23 in Prague (winter/summer).
+    - cron: '43 4,5 * * *'
+    - cron: '23 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-balance.yml'
   workflow_dispatch:
 permissions:
   contents: read
