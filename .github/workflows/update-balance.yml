@@ -10,6 +10,11 @@ on:
       - '.github/workflows/update-balance.yml'
       - '.github/balance-refresh-trigger.txt'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Refresh and deploy even if already updated today'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -30,7 +35,7 @@ jobs:
           ref: main
       - name: Check whether today's update already succeeded
         id: check
-        if: github.event_name != 'workflow_dispatch'
+        if: inputs.force != true
         run: |
           python3 - <<'PY'
           import os, re
@@ -73,6 +78,6 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
   deploy:
     needs: update
-    if: needs.update.outputs.changed == 'true' || needs.update.outputs.retry_deploy == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.update.outputs.changed == 'true' || needs.update.outputs.retry_deploy == 'true' || inputs.force == true
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
