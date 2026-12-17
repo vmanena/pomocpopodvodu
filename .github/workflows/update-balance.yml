@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/update-balance.yml'
+      - '.github/balance-refresh-trigger.txt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +30,7 @@ jobs:
           ref: main
       - name: Check whether today's update already succeeded
         id: check
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'workflow_dispatch'
         run: |
           python3 - <<'PY'
           import os, re
