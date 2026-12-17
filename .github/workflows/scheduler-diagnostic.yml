@@ -1,0 +1,22 @@
+name: Scheduler diagnostic (temporary)
+on:
+  schedule:
+    # Limited to December 17, 06:43–07:53 UTC; remove after diagnosis.
+    - cron: '43,53 6,7 17 12 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scheduler-diagnostic.yml'
+permissions: {}
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record trigger
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "Trigger: $EVENT"
+          date -u
