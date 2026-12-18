@@ -1,9 +1,9 @@
 name: Update fundraising balance
 on:
   schedule:
-    # UTC: 05:43/06:43, 06:43/07:43, 07:23/08:23 in Prague (winter/summer).
-    - cron: '43 4,5 * * *'
-    - cron: '23 6 * * *'
+    # 00:15 Prague time, including daylight saving time.
+    - cron: '15 0 * * *'
+      timezone: Europe/Prague
   push:
     branches: [main]
     paths:
