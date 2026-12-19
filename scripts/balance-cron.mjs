@@ -12,7 +12,7 @@ export default {
       "https://api.github.com/repos/vmanena/pomocpopodvodu/actions/workflows/update-balance.yml/dispatches",
       {
         method: "POST",
-        redirect: "error",
+        redirect: "manual",
         headers: {
           "Authorization": "Bearer " + env.GITHUB_DISPATCH_TOKEN,
           "Accept": "application/vnd.github+json",
