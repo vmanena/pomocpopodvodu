@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - pomoc/**
       - generate_news.py
       - index.html
       - nahled-srdce.jpg
@@ -54,6 +55,7 @@ jobs:
           put qr-platba.png
           put reportaz-ct.jpg
           mirror -R --ignore-time novinky novinky
+          mirror -R --ignore-time pomoc pomoc
           put index.html
           bye
           FTP_COMMANDS
