@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pomoc Terezčině mamince se splácením půjček po kybernetickém podvodu.">
-  <title>Pomozme Terezčině mamince splácet půjčky po kybernetickém podvodu.</title>
+  <meta name="description" content="Pomozme Veronice se splácením půjček po telefonním podvodu. Přispět můžete přímo na její transparentní účet.">
+  <title>Pomozme Veronice po kybernetickém podvodu</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -18,11 +18,30 @@
       margin: auto;
       padding: clamp(2rem, 8vw, 6rem) clamp(1.125rem, 5vw, 2.5rem);
     }
-    .heart {
-      display: block;
-      margin-bottom: .65rem;
-      color: #be263b;
-      font: 2rem/1 system-ui, sans-serif;
+    main { padding-top:1rem; }
+    main > nav, #again-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.1rem; }
+    main > nav { padding-bottom:.65rem; margin-bottom:1.55rem; border-bottom:1px solid #e6e1e2; font-size:1rem; }
+    main > nav a { display:inline-flex; align-items:center; gap:.3rem; min-height:44px; font-weight:650; text-decoration:none; }
+    main > nav a:hover { text-decoration:underline; }
+    main > nav svg { width:1.1rem; height:1.1rem; }
+    main > nav a:first-child::before { content:"♥︎"; font-size:1.3rem; }
+    [id] { scroll-margin-top:1rem; }
+    .endorsement { display:flex; align-items:center; gap:.85rem; font-size:1rem; }
+    .endorsement img { width:3.3rem; height:3.3rem; border-radius:50%; object-fit:cover; }
+    #fundraising-amount { color:#ae2337; font-size:clamp(1.35rem,5vw,2rem); }
+    #fundraising-percent { color:#ae2337; font-weight:bold; font-size:1rem; }
+    .info { font-size:1rem; border-top:1px solid #ded5d6; }
+    .info summary { padding:.85rem 0; color:#922033; font-weight:700; cursor:pointer; }
+    .info summary:focus-visible, .account-copy:focus-visible { outline:3px solid #ae2337; }
+    .contribute .info { padding-bottom:.6rem; }
+    .again, .faq { margin-top:2.5rem; }
+    .again { background:#fff0f1; padding:1.2rem; }
+    .again h2, .faq h2 { margin:0 0 .75rem; font: bold 1.55rem/1.3 Georgia,serif; }
+    #again-links { gap:.4rem 1.25rem; }
+    @media(max-width:32rem) {
+      main > nav { justify-content:center; font-size:.94rem; gap:0 1rem; }
+      main > nav { max-width:20rem; margin-inline:auto; }
+      .payment-box p { font-size:1rem; }
     }
     h1 {
       margin: 0 0 1.5rem;
@@ -77,7 +96,7 @@
     .payment-box img { display: block; width: min(100%, 10rem); height: auto; margin-inline: auto; }
     .account-number { font-variant-numeric: tabular-nums; text-decoration: none; }
     .account-number a { color: inherit; text-decoration: none; }
-    .account-copy { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 2rem; height: 2rem; margin-left: .2rem; padding: .35rem; border: 0; border-radius: .25rem; background: transparent; color: #ae2337; cursor: pointer; }
+    .account-copy { display:flex; align-items:center; gap:.4rem; min-height:44px; padding:.35rem 0; font:600 1rem system-ui; border:0; background:transparent; color:#ae2337; cursor:pointer; text-align:left; }
     .account-copy[hidden] { display: none; }
     .account-copy:hover { background: #fff0f1; }
     .account-copy:focus-visible { outline: 3px solid #c4273d; outline-offset: 2px; }
@@ -271,8 +290,9 @@
       border-left: .95rem solid #fff;
     }
     .reportage-link:is(:hover, :focus-visible) .reportage-play { background: #a4001c; }
-    .aid-link { display:flex; align-items:center; gap:.6rem; padding:.7rem 0; font-weight:700; }
-    .aid-link svg { flex:none; }
+    .aid-link { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:#f4eeee; margin:1.25rem 0; border-radius:.45rem; color:#352c2c; font-size:1rem; text-decoration:none; }
+    .aid-link svg, .aid-link strong { flex:none; color:#ae2337; }
+    .aid-link strong { text-decoration:underline; }
     .aid { margin-top:2.5rem; scroll-margin-top:1rem; }
     .aid h2 { font: bold 1.65rem/1.25 Georgia,serif; }
     .aid ol { padding:0; counter-reset:step; list-style:none; }
@@ -316,7 +336,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:url" content="https://pomocpopodvodu.cz/">
-  <meta property="og:title" content="Pomozme Terezčině mamince">
+  <meta property="og:title" content="Pomozme Veronice po kybernetickém podvodu">
   <meta property="og:description" content="Pomozte Veronice se splácením půjček po kybernetickém podvodu. Pomůže i sdílení výzvy.">
   <meta property="og:image" content="https://pomocpopodvodu.cz/nahled-srdce.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -327,13 +347,20 @@
 </head>
 <body>
   <main>
-    <span class="heart" aria-hidden="true">&#x2665;&#xFE0E;</span>
-    <h1>Pomozme Terezčině mamince splácet půjčky po kybernetickém podvodu</h1>
-    <p>Terezčina maminka je samoživitelka a stala se obětí kybernetického podvodu. Aby pokryla vzniklou škodu, vzala si půjčky, které teď splácí. Založila transparentní účet, na který jí můžete přispět a pomoct jí se splátkami.</p>
-    <a class="aid-link" href="#pomoc"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg>Stali jste se také obětí podvodu? Zjistěte, co dělat.</a>
-    <section class="contribute" aria-label="Příspěvek na splátky">
-      <p>Cílem je vybrat alespoň <strong class="target">300&nbsp;000&nbsp;Kč</strong></p>
-      <p class="target-explanation">Finanční následky podvodu jsou bohužel mnohem vyšší. Vybraných 300&nbsp;000&nbsp;Kč nepokryje všechny Veroničiny závazky, ale může jí výrazně ulevit při splácení půjček.</p>
+    <nav aria-label="Hlavní navigace">
+      <a href="#prispet">Přispět</a>
+      <a href="#veronika-story">Příběh</a>
+      <a href="#milestones">Novinky</a>
+      <a href="#pomoc"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg>Potřebuji pomoc</a>
+      <a href="#prevention">Prevence</a>
+    </nav>
+    <h1>Pomozme Veronice po kybernetickém podvodu</h1>
+    <p>Veronika je samoživitelka a maminka Terezky, která studuje střední zdravotnickou školu. Stala se obětí telefonního podvodu. Aby pokryla vzniklou škodu, musela si vzít půjčky, které teď splácí.</p>
+    <p class="endorsement"><span>Veroniku osobně znám a za touto výzvou stojím.<br><strong>Václav Maněna</strong> · <a href="#why">Proč pomáhám</a></span></p>
+    <a class="aid-link" href="#pomoc"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg><span>Stali jste se také obětí podvodu?<br><strong>Zjistit, co dělat →</strong></span></a>
+    <section id="prispet" class="contribute" aria-label="Příspěvek na splátky">
+      <p id="goal-fallback">Cílem je vybrat alespoň <strong class="target">300&nbsp;000&nbsp;Kč</strong></p>
+
       <div class="fundraising-progress" id="fundraising-progress" hidden>
         <div class="fundraising-progress-row">
           <strong id="fundraising-amount"></strong>
@@ -348,15 +375,20 @@
       </div>
       <div class="payment-box">
         <div>
-          <p>Číslo transparentního účtu<br><strong class="account-number">286290137&#8203;/0600</strong> <button type="button" class="account-copy" id="account-copy" aria-label="Zkopírovat číslo účtu" title="Zkopírovat číslo účtu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><span class="account-copy-status" id="account-copy-status" role="status"></span></p>
-          <p>QR kód načtěte v bankovní aplikaci a zadejte částku. Číslo a stav účtu si můžete ověřit v přehledu MONETA Bank.</p>
+          <p>Číslo transparentního účtu<br><strong class="account-number">286290137&#8203;/0600</strong> <button type="button" class="account-copy" id="account-copy" aria-label="Zkopírovat číslo účtu" title="Zkopírovat číslo účtu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Zkopírovat číslo účtu</button><span class="account-copy-status" id="account-copy-status" role="status"></span></p>
+          <p>V bankovní aplikaci načtěte QR kód a zadejte částku. Na mobilu můžete zkopírovat číslo účtu nebo načíst uložený QR kód z galerie, pokud to vaše aplikace umožňuje.</p>
+          <p><a href="qr-platba.png" download="qr-platba.png">Uložit QR kód</a></p>
         </div>
         <img src="qr-platba.png" width="328" height="328" alt="QR platba na účet 286290137/0600 bez předvyplněné částky">
       </div>
       <p><a class="button" href="https://transparentniucty.moneta.cz/286290137">Ověřit transparentní účet</a></p>
       <p class="account-note">Díky dárcům v <a href="https://patrondeti.cz/pribeh/uhrada-internatu-pomuze-terezce-dokoncit-skolu">samostatné sbírce na platformě Patron dětí</a> se už podařilo uhradit Terezčin internát. Příspěvky na tento účet pomáhají Veronice splácet půjčky.</p>
-      <p class="account-note">Kvůli ochraně soukromí uvádíme ve výzvě jen Veroničino křestní jméno. Její celé jméno si můžete ověřit přímo u transparentního účtu.</p>
-      <p>Děkujeme za každý příspěvek i za sdílení výzvy.</p>
+
+      <details class="info"><summary>Jak je zajištěna transparentnost výzvy?</summary>
+        <p>Dary chodí přímo na Veroničin účet. Stav na webu aktualizujeme podle údajů banky. Čas poslední aktualizace najdete pod ukazatelem.</p>
+        <p class="account-note">Kvůli ochraně soukromí uvádíme ve výzvě jen Veroničino křestní jméno. Její celé jméno si můžete ověřit přímo u transparentního účtu.</p>
+        <a href="#transparency">Více o projektu</a>
+      </details>
       <ul class="share-links" id="share-links" aria-label="Sdílet výzvu" hidden>
         <li><a id="share-facebook" aria-label="Sdílet výzvu na Facebooku"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4a24 24 0 0 0-2.8-.2c-2.8 0-4.8 1.7-4.8 4.9v2.4H7V13h3.1v9z"/></svg><span>Sdílet na Facebooku</span></a></li>
         <li><a id="share-whatsapp" aria-label="Sdílet výzvu přes WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a9.7 9.7 0 0 0-8.4 14.5L2 22l5.7-1.5A9.7 9.7 0 1 0 12 2Zm0 17.7a8 8 0 0 1-4.1-1.1l-3.4.9.9-3.3a8 8 0 1 1 6.6 3.5Z"/><path d="M9.2 7.4c-.3-.6-1.4-.6-1.8 0-.7.9-.5 2.2.2 3.4 1.3 2.2 3.3 3.8 5.7 4.6 1.2.4 2.4.4 3.1-.4.4-.5.6-1.2.4-1.4-.1-.2-2.2-1.2-2.5-1.3-.3-.1-.5.1-.7.4l-.7.8c-.2.2-1-.3-1.7-.8-.7-.5-1.4-1.2-1.8-2-.1-.2 0-.3.1-.5l.5-.6c.2-.2.2-.4.1-.6Z"/></svg><span>Sdílet přes WhatsApp</span></a></li>
@@ -370,17 +402,40 @@
       <blockquote>
         <p>Jmenuji se Veronika a jsem samoživitelka. Moje dcera Terezka studuje střední zdravotnickou školu a jejím snem je stát se praktickou sestrou. Ještě donedávna jsem zvládala finančně zabezpečit sebe i dceru sama. Pak jsem se ale ze dne na den dostala do velmi složité finanční situace. Stala jsem se obětí telefonního podvodu, takzvaného vishingu, při kterém jsem přišla o peníze. Jeho následky budu finančně řešit a splácet ještě dlouhou dobu.</p>
       </blockquote>
-      <h3>Poslechněte si Veroniku</h3>
+      <h3>Poslechněte si Veroniku <small>(4:39)</small></h3>
       <p>Veronika v rozhovoru vlastními slovy vypráví, co se stalo a jaké následky pro ni podvod má.</p>
       <audio controls preload="metadata" aria-label="Rozhovor s Veronikou">
         <source src="rozhovor_veronika.mp3" type="audio/mpeg">
         Váš prohlížeč nepodporuje přehrávání zvuku. <a href="rozhovor_veronika.mp3">Stáhnout rozhovor ve formátu MP3</a>.
       </audio>
+      <details class="transcript info">
+        <summary>Přečíst si přepis rozhovoru</summary>
+        <p><em>Rozhovor jsme pro čtení lehce upravili. Veronika popisuje svou osobní zkušenost. Zmíněných 46 let je průměrný věk obětí v údajích ČNB. Samotný průměr neříká, která věková skupina je nejohroženější.</em></p>
+        <p><strong>Václav</strong><br>Veroniko, já jsem strašně rád, že ses rozhodla aspoň takhle trošku anonymně sdílet svůj příběh, protože to může pomoct hodně lidem. Mohla bys nejdřív trošku představit, co se vlastně stalo a jak se to dotklo Terezky?</p>
+        <p><strong>Veronika</strong><br>Já jsem maminka samoživitelka. Terezku mám na střední škole na internátu, takže jí musím hradit stravu a ubytování. Stalo se mi to, že podvodným telefonátem mě oslovila „policie“ ve spolupráci s falešným bankovním úředníkem České národní banky. A bohužel se jim podařilo mě přesvědčit, abych jim odeslala velkou částku peněz.</p>
+        <p><strong>Václav</strong><br>A to se stalo v práci?</p>
+        <p><strong>Veronika</strong><br>Ano.</p>
+        <p><strong>Václav</strong><br>A Terezku to teďka ovlivňuje tak, že ty splácíš ty půjčky a ty peníze potřebuješ k tomu, abys překlenula tuhle situaci?</p>
+        <p><strong>Veronika</strong><br>Musela jsem si vzít rychle bankovní půjčku, abych tuto finanční ztrátu nahradila, abych si mohla zachovat zaměstnání a mohla zůstat tam na té pozici, kde jsem.</p>
+        <p><strong>Václav</strong><br>Dobře, ale když se to stalo v zaměstnání, tak je to přeci tak, že člověk ručí jenom do nějaké výše svého platu, nebo jak to je? A proč potřebuješ tolik peněz?</p>
+        <p><strong>Veronika</strong><br>Bohužel zákon i tak stanovuje, že já musím uhradit částku čtyřapůlnásobku svého platu, což je pro mě velká částka, a proto jsem si musela tu půjčku vzít.</p>
+        <p><strong>Václav</strong><br>Můžeš stručně říct, jak ti to ten život změnilo? Co byly takové ty hlavní aspekty?</p>
+        <p><strong>Veronika</strong><br>Protože se to stalo před prázdninami, první, na co jsem myslela, bylo, jak zajistím dceři školu, internát, stravu, což pro mě bylo nejpodstatnější. A jako samoživitelka musím řešit bydlení i stravu v domácnosti a to všechno se od toho odvíjí. Splátky té půjčky jsou pro mě tak vysoké, že to vlastně ohrozilo i chod domácnosti.</p>
+        <p><strong>Václav</strong><br>My se snažíme společně vybrat 300 000 Kč. Ono to zní strašně šíleně, ale je to vlastně taková minimální částka. Kdyby se podařilo vybrat těch 300 000, na co by to vlastně šlo nebo jak by ti to ulevilo?</p>
+        <p><strong>Veronika</strong><br>Pomohlo by mi to splatit tu velkou půjčku, kde jsou velké úroky splátek.</p>
+        <p><strong>Václav</strong><br>Naši posluchači nás teď nevidí, takže já bych jenom řekl, že ty vlastně odpovídáš té věkové kategorii, o které mluví i Česká národní banka, že průměr 46 let je takový, kdy je tahle skupina nejohroženější.</p>
+        <p><strong>Veronika</strong><br>Určitě to není úplně přesně dáno věkem. Mám v okolí kolegy a známé, kterým se to děje také. Věk si to nevybírá.</p>
+        <p><strong>Václav</strong><br>A co vzdělání? Máš pocit, že by to mohlo nějak ovlivnit?</p>
+        <p><strong>Veronika</strong><br>Určitě ne, protože z mé zkušenosti v poslední době se to stalo třeba i paní účetní, která účetní dělá celý život. A bohužel i jim se podařilo zneužít tuto paní, která by měla být znalá věci. Ale ty jejich metody jsou tak propracované, že dokážou opravdu proniknout ke komukoliv.</p>
+        <p><strong>Václav</strong><br>My tenhle rozhovor točíme v době, kdy už na ten tvůj transparentní účet přicházejí první peníze. Chceš něco vzkázat lidem, kteří ti už pomohli?</p>
+        <p><strong>Veronika</strong><br>Určitě ano. Já si toho neuvěřitelně vážím a je to pro mě velice srdeční záležitost. Všem bych vám strašně ráda poděkovala a věřte mi, že ty penízky budou využity opravdu dobrým směrem a pomůžou mým dvěma dětem a mně v bydlení a půjdou prostě tam, kam patří.</p>
+        <p><strong>Václav</strong><br>A my se budeme snažit, aby jich bylo co nejvíc. Já ti moc děkuju a přeju ti pěkné Vánoce.</p>
+        <p><strong>Veronika</strong><br>Já vám také děkuji, mějte se krásně a na shledanou.</p>
+      </details>
     </section>
 
     <section class="milestones" aria-labelledby="milestones">
-      <h2 id="milestones">Co už se povedlo</h2>
-      <p>Pomoc má smysl. Tady budeme postupně sdílet, co se díky vám podařilo a jak společně postupujeme dál.</p>
+      <h2 id="milestones">Novinky</h2>
       <!-- Nové milníky přidávejte nahoru s jedinečným trvalým id a datem v .news-meta. -->
       <article id="i-sdileni-pomaha">
         <h3>I sdílení pomáhá</h3>
@@ -436,6 +491,21 @@
       </div>
     </aside>
 
+    <section class="again" aria-labelledby="again-title">
+      <h2 id="again-title">Chcete Veronice pomoci?</h2>
+      <p>Každý příspěvek i každé sdílení má smysl.</p>
+      <div id="again-links"><a class="button" href="#prispet">Přispět Veronice</a></div>
+    </section>
+    <section class="faq" aria-labelledby="questions">
+      <h2 id="questions">Časté otázky</h2>
+      <details class="info"><summary>Jak si mohu příběh ověřit?</summary><p>Poslechněte si <a href="#veronika-story">rozhovor s Veronikou</a> nebo se podívejte na <a href="https://patrondeti.cz/pribeh/uhrada-internatu-pomuze-terezce-dokoncit-skolu">příběh Terezky na webu Patron dětí</a>.</p></details>
+      <details class="info"><summary>Komu patří transparentní účet?</summary><p>Účet patří Veronice. Jméno majitelky a pohyby na účtu si můžete <a href="https://transparentniucty.moneta.cz/286290137">ověřit přímo u banky MONETA</a>.</p></details>
+      <details class="info"><summary>Na co budou peníze použity?</summary><p>Veronika v rozhovoru vysvětluje, že jí dary pomohou splatit půjčku s vysokými úroky, kterou si vzala po podvodu.</p></details>
+      <details class="info"><summary>Proč je cílem 300 000 Kč?</summary><p>Jde o první cíl výzvy. Částka by Veronice výrazně ulevila při splácení, i když nepokryje všechny její závazky.</p></details>
+      <details class="info"><summary>Jak s výzvou souvisí Patron dětí?</summary><p>Dárci přes Patron dětí už uhradili Terezčin internát. Tato samostatná výzva pomáhá Veronice se splácením půjček.</p></details>
+      <details class="info"><summary>Jak mohu pomoci bez finančního příspěvku?</summary><p>Pošlete odkaz na výzvu někomu blízkému nebo sdílejte některou z <a href="#milestones">novinek</a>.</p></details>
+      <details class="info"><summary>Kdo za výzvou stojí?</summary><p>Web vytvořil a provozuje Václav Maněna, který Veroniku osobně zná. <a href="#why">Proč pomáhá a jak ho kontaktovat</a>.</p></details>
+    </section>
     <section class="aid" id="pomoc" aria-labelledby="aid-title">
       <h2 id="aid-title">Co dělat, když se stanete obětí podvodu?</h2>
       <p>Podvodníci dokážou oklamat i velmi obezřetné lidi. Pokud jste se stali obětí podvodu, nestyďte se požádat o pomoc. Důležité je jednat co nejrychleji. Při bezprostředním ohrožení volejte <a href="tel:158">158</a>.</p>
@@ -517,6 +587,7 @@
       document.getElementById('fundraising-target').textContent = 'Cíl: ' + currency(target);
       document.getElementById('fundraising-updated').textContent = 'Stav k ' + updated;
       document.getElementById('fundraising-progress').hidden = false;
+      document.getElementById('goal-fallback').hidden = true;
     })();
   </script>
   <script>
@@ -560,6 +631,7 @@
         container.append(button);
       }
       addShare(document.getElementById('pomoc'), document.getElementById('aid-title').textContent, base + 'pomoc/', 'Sdílet postup');
+      addShare(document.getElementById('again-links'), document.title, base, 'Sdílet výzvu');
       addShare(document.getElementById('share-general'), document.title, base, 'Sdílet výzvu');
       document.getElementById('share-links').hidden = false;
       for (const article of document.querySelectorAll('.milestones article[id]')) {
@@ -570,6 +642,9 @@
   </script>
   <script>
     (() => {
+      const portrait = document.querySelector('.portrait img').cloneNode(false);
+      portrait.alt = '';
+      document.querySelector('.endorsement').prepend(portrait);
       const button = document.getElementById('account-copy');
       const status = document.getElementById('account-copy-status');
       if (!navigator.clipboard || !window.isSecureContext) return;
