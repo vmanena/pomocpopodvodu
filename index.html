@@ -23,7 +23,7 @@
     main > nav { padding-bottom:.65rem; margin-bottom:1.55rem; border-bottom:1px solid #e6e1e2; font-size:1rem; }
     main > nav a { display:inline-flex; align-items:center; gap:.3rem; min-height:44px; font-weight:650; text-decoration:none; }
     main > nav a:not(:first-child):hover,
-    main > nav a:first-child:hover > span { text-decoration:underline; }
+    main > nav a:first-child:hover > span { text-decoration-line:underline; }
     main > nav svg { width:1.1rem; height:1.1rem; }
     main > nav a:first-child::before { content:"♥︎"; font-size:1.3rem; }
     [id] { scroll-margin-top:1rem; }
@@ -284,7 +284,7 @@
     .reportage-link:is(:hover, :focus-visible) .reportage-play { background: #a4001c; }
     .aid-link { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:#f4eeee; margin:1.25rem 0; border-radius:.45rem; color:#352c2c; font-size:1rem; text-decoration:none; }
     .aid-link svg, .aid-link strong { flex:none; color:#ae2337; }
-    .aid-link strong { text-decoration:underline; }
+    .aid-link strong { text-decoration-line:underline; }
     .aid { margin-top:2.5rem; scroll-margin-top:1rem; }
     .aid h2 { font: bold 1.65rem/1.25 Georgia,serif; }
     .aid ol { padding:0; counter-reset:step; list-style:none; }
@@ -324,6 +324,15 @@
     .site-footer section { border-top: 1px solid #e6e1e2; padding-top: 1.5rem; }
     .site-footer h2 { margin: 0 0 .75rem; font: 700 1.2rem/1.3 Georgia, serif; color: #19181b; }
     .site-footer p:last-child { margin-bottom: 0; }
+      a, .share-action, .aid-link strong, main > nav a:first-child > span {
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(174,35,55,.52);
+      text-underline-offset: .18em;
+    }
+    a:is(:hover, :focus-visible), .share-action:is(:hover, :focus-visible),
+    .aid-link:is(:hover, :focus-visible) strong, main > nav a:first-child:hover > span {
+      text-decoration-color: rgba(174,35,55,.82);
+    }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">

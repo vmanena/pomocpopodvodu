@@ -84,7 +84,8 @@ for slug, post in news.posts.items():
   <meta property="og:image:alt" content="Červené srdce na světlém pozadí">
   <meta name="twitter:card" content="summary_large_image">
   <script>window.location.replace("{target}")</script>
-  <style>body {{max-width:38rem;margin:3rem auto;padding:0 1rem;font:1.15rem/1.6 system-ui;color:#302728}} h1 {{font: bold 2rem Georgia}} a {{color:#ae2337}}</style>
+  <style>body {{max-width:38rem;margin:3rem auto;padding:0 1rem;font:1.15rem/1.6 system-ui;color:#302728}} h1 {{font: bold 2rem Georgia}} a {{color:#ae2337}}    a {{ text-decoration-thickness:1px; text-decoration-color:rgba(174,35,55,.52); text-underline-offset:.18em; }} a:is(:hover,:focus-visible) {{ text-decoration-color:rgba(174,35,55,.82); }}
+  </style>
 </head>
 <body>
   <main>
