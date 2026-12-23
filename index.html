@@ -393,7 +393,7 @@
       <blockquote>
         <p>Jmenuji se Veronika a jsem samoživitelka. Moje dcera Terezka studuje střední zdravotnickou školu a jejím snem je stát se praktickou sestrou. Ještě donedávna jsem zvládala finančně zabezpečit sebe i dceru sama. Pak jsem se ale ze dne na den dostala do velmi složité finanční situace. Stala jsem se obětí telefonního podvodu, takzvaného vishingu, při kterém jsem přišla o peníze. Jeho následky budu finančně řešit a splácet ještě dlouhou dobu.</p>
       </blockquote>
-      <h3>Poslechněte si Veroniku <small>(4:39)</small></h3>
+      <h3>Poslechněte si Veroniku <small id="interview-duration"></small></h3>
       <p>Veronika v rozhovoru vlastními slovy vypráví, co se stalo a jaké následky pro ni podvod má.</p>
       <audio controls preload="metadata" aria-label="Rozhovor s Veronikou">
         <source src="rozhovor_veronika.mp3" type="audio/mpeg">
@@ -651,6 +651,20 @@
           status.textContent = 'Kopírování se nezdařilo. Číslo účtu můžete označit ručně.';
         }
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const player = document.querySelector('.story audio');
+      const label = document.getElementById('interview-duration');
+      function showDuration() {
+        const seconds = Math.floor(player.duration);
+        label.textContent = Number.isFinite(seconds) && seconds > 0
+          ? '(' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ')'
+          : '';
+      }
+      player.addEventListener('durationchange', showDuration);
+      showDuration();
     })();
   </script>
 </body>
