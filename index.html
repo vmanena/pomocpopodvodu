@@ -27,7 +27,8 @@
     main > nav a:first-child::before { content:"♥︎"; font-size:1.3rem; }
     [id] { scroll-margin-top:1rem; }
     .endorsement { display:flex; align-items:center; gap:.85rem; font-size:1rem; }
-    .endorsement img { width:3.3rem; height:3.3rem; border-radius:50%; object-fit:cover; }
+    .endorsement-photo { position:relative; flex:0 0 3.3rem; height:3.3rem; overflow:hidden; border-radius:50%; }
+    .endorsement-photo img { position:absolute; width:175%; max-width:none; height:auto; top:0; left:-26%; }
     #fundraising-amount { color:#ae2337; font-size:clamp(1.35rem,5vw,2rem); }
     #fundraising-percent { color:#ae2337; font-weight:bold; font-size:1rem; }
     .info { font-size:1rem; border-top:1px solid #ded5d6; }
@@ -646,7 +647,10 @@
     (() => {
       const portrait = document.querySelector('.portrait img').cloneNode(false);
       portrait.alt = '';
-      document.querySelector('.endorsement').prepend(portrait);
+      const frame = document.createElement('span');
+      frame.className = 'endorsement-photo';
+      frame.append(portrait);
+      document.querySelector('.endorsement').prepend(frame);
       const button = document.getElementById('account-copy');
       const status = document.getElementById('account-copy-status');
       if (!navigator.clipboard || !window.isSecureContext) return;
