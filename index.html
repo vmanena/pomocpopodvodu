@@ -132,6 +132,10 @@
     .story .transcript { margin-top: 1rem; }
     .story .transcript summary { color: #ae2337; font-weight: 700; cursor: pointer; }
     .story .transcript summary:focus-visible { outline: 3px solid #c4273d; outline-offset: 4px; }
+    .milestones details { margin-top: 1.5rem; }
+    .milestones summary { color: #ae2337; font-weight: 700; cursor: pointer; padding: .65rem 0; }
+    .milestones summary:focus-visible { outline: 3px solid #c4273d; outline-offset: 4px; }
+    .milestones details article:first-of-type { margin-top: 1rem; }
     .milestones h3 { margin: 0 0 .35rem; font-size: 1.15rem; line-height: 1.4; }
     .milestones article {
       position: relative;
@@ -312,6 +316,7 @@
         <img src="qr-platba.png" width="328" height="328" alt="QR platba na účet 286290137/0600 bez předvyplněné částky">
       </div>
       <p><a class="button" href="https://transparentniucty.moneta.cz/286290137">Ověřit transparentní účet</a></p>
+      <p class="account-note">Díky dárcům v <a href="https://patrondeti.cz/pribeh/uhrada-internatu-pomuze-terezce-dokoncit-skolu">samostatné sbírce na platformě Patron dětí</a> se už podařilo uhradit Terezčin internát. Příspěvky na tento účet pomáhají Veronice splácet půjčky.</p>
       <p class="account-note">Kvůli ochraně soukromí uvádíme ve výzvě jen Veroničino křestní jméno. Její celé jméno si můžete ověřit přímo u transparentního účtu.</p>
       <p>Děkujeme za každý příspěvek i za sdílení výzvy.</p>
       <ul class="share-links" id="share-links" aria-label="Sdílet výzvu" hidden>
@@ -404,6 +409,24 @@
       <p>Autor a provozovatel webu: <a href="https://manena.info/" rel="me">Václav Maněna</a>. Pokud objevíte chybu nebo máte otázky, <a href="mailto:vaclav@manena.info">napište mi</a>.</p>
     </section>
   </footer>
+  <script>
+    (() => {
+      const section = document.querySelector('.milestones');
+      const articles = section.querySelectorAll(':scope > article');
+      if (articles.length < 5) return;
+
+      const older = Array.from(articles).slice(3);
+      const archive = document.createElement('details');
+      const summary = document.createElement('summary');
+      function updateLabel() {
+        summary.textContent = (archive.open ? 'Skrýt' : 'Zobrazit') + ' starší příspěvky (' + older.length + ')';
+      }
+      updateLabel();
+      archive.addEventListener('toggle', updateLabel);
+      archive.append(summary, ...older);
+      section.append(archive);
+    })();
+  </script>
   <script>
     (() => {
       // Údaje o sbírce – aktualizujte ručně částku a datum.
