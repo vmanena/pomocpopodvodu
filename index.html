@@ -97,7 +97,32 @@
       flex-wrap: wrap;
       gap: .25rem 1rem;
     }
-    .share-links a {
+    .share-action {
+      font: inherit;
+      color: #ae2337;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: .18em;
+      min-height: 44px;
+    }
+    .share-action:focus-visible { outline: 3px solid #c4273d; outline-offset: 4px; }
+    .share-action svg { width: 1.15em; height: 1.15em; }
+    .share-links .share-action svg { fill: none; }
+    .share-links li { display: flex; align-items: center; }
+    .milestones article { scroll-margin-top: 1rem; }
+    .milestones article:target h3 { color: #ae2337; }
+    .milestones article p:last-of-type { margin-bottom: 0; }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      color: #605857;
+      font-size: .94rem;
+    }
+    .share-links a, .share-action {
       display: inline-flex;
       align-items: center;
       gap: .4em;
@@ -323,6 +348,7 @@
         <li><a id="share-facebook" aria-label="Sdílet výzvu na Facebooku"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4a24 24 0 0 0-2.8-.2c-2.8 0-4.8 1.7-4.8 4.9v2.4H7V13h3.1v9z"/></svg><span>Sdílet na Facebooku</span></a></li>
         <li><a id="share-whatsapp" aria-label="Sdílet výzvu přes WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a9.7 9.7 0 0 0-8.4 14.5L2 22l5.7-1.5A9.7 9.7 0 1 0 12 2Zm0 17.7a8 8 0 0 1-4.1-1.1l-3.4.9.9-3.3a8 8 0 1 1 6.6 3.5Z"/><path d="M9.2 7.4c-.3-.6-1.4-.6-1.8 0-.7.9-.5 2.2.2 3.4 1.3 2.2 3.3 3.8 5.7 4.6 1.2.4 2.4.4 3.1-.4.4-.5.6-1.2.4-1.4-.1-.2-2.2-1.2-2.5-1.3-.3-.1-.5.1-.7.4l-.7.8c-.2.2-1-.3-1.7-.8-.7-.5-1.4-1.2-1.8-2-.1-.2 0-.3.1-.5l.5-.6c.2-.2.2-.4.1-.6Z"/></svg><span>Sdílet přes WhatsApp</span></a></li>
         <li><a id="share-linkedin" aria-label="Sdílet výzvu na LinkedInu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h4v12H4zM6 2.5A2.3 2.3 0 1 0 6 7a2.3 2.3 0 0 0 0-4.5ZM10 8h3.8v1.6A4 4 0 0 1 17.3 8c3.6 0 4.2 2.2 4.2 5.1V20h-4v-6c0-1.4 0-3-1.8-3-1.7 0-1.8 1.4-1.8 2.9V20H10z"/></svg><span>Sdílet na LinkedInu</span></a></li>
+        <li id="share-general"></li>
       </ul>
     </section>
 
@@ -342,23 +368,27 @@
     <section class="milestones" aria-labelledby="milestones">
       <h2 id="milestones">Co už se povedlo</h2>
       <p>Pomoc má smysl. Tady budeme postupně sdílet, co se díky vám podařilo a jak společně postupujeme dál.</p>
-      <!-- Nové milníky přidávejte na začátek sekce. -->
-      <article>
+      <!-- Nové milníky přidávejte nahoru s jedinečným trvalým id a datem v .news-meta. -->
+      <article id="prvni-desetina">
         <h3>Díky vám máme první desetinu! ❤️</h3>
         <p>Den před Štědrým dnem je na transparentním účtu už přes 30&nbsp;000&nbsp;Kč. Děkujeme všem, kdo Veronice pomáhají, a přejeme vám krásné a klidné Vánoce.</p>
+        <div class="news-meta"><span><time datetime="2026-12-23">23. prosince 2026</time></span></div>
       </article>
-      <article>
+      <article id="pres-23000">
         <h3>Už máme přes 23&nbsp;000&nbsp;Kč!</h3>
         <p>K 10. prosinci 2026 je na transparentním účtu 23&nbsp;300&nbsp;Kč. Díky vám jsme zase o kus blíž našemu cíli. Moc děkujeme všem, kteří přispěli nebo pomohli sdílením výzvy. Žádná pomoc není malá. ❤️</p>
+        <div class="news-meta"><span><time datetime="2026-12-10">10. prosince 2026</time></span></div>
       </article>
-      <article>
+      <article id="prvni-prispevky">
         <h3>První příspěvky přicházejí</h3>
         <p>Založili jsme transparentní účet a začínají na něj přicházet první příspěvky. Moc děkujeme všem, kteří už pomohli!</p>
         <p>Každá stokoruna se počítá. I menší příspěvek pomáhá Veronice zvládat splátky půjček a přibližuje nás společnému cíli vybrat 300&nbsp;000&nbsp;Kč.</p>
+        <div class="news-meta"><span>Stav k <time datetime="2026-12-10">10. prosinci 2026</time></span></div>
       </article>
-      <article>
+      <article id="terezka-muze-dal-studovat">
         <h3>Terezka může dál studovat</h3>
         <p>Terezčin internát se podařilo uhradit díky dárcům ze <a href="https://patrondeti.cz/pribeh/uhrada-internatu-pomuze-terezce-dokoncit-skolu">samostatné sbírky na platformě Patron dětí</a>. Děkujeme všem, kdo jí pomohli.</p>
+        <div class="news-meta"><span>Stav k <time datetime="2026-12-10">10. prosinci 2026</time></span></div>
       </article>
     </section>
 
@@ -423,8 +453,16 @@
       }
       updateLabel();
       archive.addEventListener('toggle', updateLabel);
+      function revealArticle() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!older.includes(target)) return;
+        archive.open = true;
+        target.scrollIntoView();
+      }
       archive.append(summary, ...older);
       section.append(archive);
+      window.addEventListener('hashchange', revealArticle);
+      revealArticle();
     })();
   </script>
   <script>
@@ -447,13 +485,50 @@
   </script>
   <script>
     if (location.protocol === 'https:' || location.protocol === 'http:') {
-      const url = encodeURIComponent(location.origin + location.pathname + location.search);
-      const message = encodeURIComponent(document.title + ' – ' + location.origin + location.pathname + location.search);
+      const base = location.origin + location.pathname;
+      const url = encodeURIComponent(base);
+      const message = encodeURIComponent(document.title + ' – ' + base);
 
       document.getElementById('share-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
       document.getElementById('share-whatsapp').href = 'https://wa.me/?text=' + message;
       document.getElementById('share-linkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+      function addShare(container, title, link, label) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'share-action';
+        button.setAttribute('aria-label', label + ' – ' + title);
+        button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>';
+        const caption = document.createElement('span');
+        caption.textContent = label;
+        caption.setAttribute('role', 'status');
+        button.append(caption);
+        let reset;
+        button.addEventListener('click', async () => {
+          if (navigator.share) {
+            try {
+              await navigator.share({ title, url: link });
+              return;
+            } catch (error) {
+              if (error.name === 'AbortError') return;
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(link);
+            caption.textContent = 'Odkaz zkopírován';
+            clearTimeout(reset);
+            reset = setTimeout(() => { caption.textContent = label; }, 2500);
+          } catch {
+            window.prompt('Zkopírujte odkaz', link);
+          }
+        });
+        container.append(button);
+      }
+      addShare(document.getElementById('share-general'), document.title, base, 'Sdílet výzvu');
       document.getElementById('share-links').hidden = false;
+      for (const article of document.querySelectorAll('.milestones article[id]')) {
+        const meta = article.querySelector('.news-meta');
+        if (meta) addShare(meta, article.querySelector('h3').textContent, base + '#' + article.id, 'Sdílet');
+      }
     }
   </script>
   <script>
