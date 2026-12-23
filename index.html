@@ -527,7 +527,7 @@
       document.getElementById('share-links').hidden = false;
       for (const article of document.querySelectorAll('.milestones article[id]')) {
         const meta = article.querySelector('.news-meta');
-        if (meta) addShare(meta, article.querySelector('h3').textContent, base + '#' + article.id, 'Sdílet');
+        if (meta) addShare(meta, article.querySelector('h3').textContent, base + 'novinky/' + article.id + '/', 'Sdílet');
       }
     }
   </script>

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - generate_news.py
       - index.html
       - nahled-srdce.jpg
       - qr-platba.png
@@ -32,6 +33,8 @@ jobs:
           for file in index.html nahled-srdce.jpg qr-platba.png reportaz-ct.jpg; do
             test -s "$file" || exit 1
           done
+      - name: Generate sharing pages
+        run: python3 generate_news.py
       - name: Install FTP client
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Upload website
@@ -50,6 +53,7 @@ jobs:
           put nahled-srdce.jpg
           put qr-platba.png
           put reportaz-ct.jpg
+          mirror -R --ignore-time novinky novinky
           put index.html
           bye
           FTP_COMMANDS
